@@ -1,0 +1,3 @@
+D:/Poitiers/COO/C++ training/TP8/build/CMakeFiles/boggle.dir
+D:/Poitiers/COO/C++ training/TP8/build/CMakeFiles/ALL_BUILD.dir
+D:/Poitiers/COO/C++ training/TP8/build/CMakeFiles/ZERO_CHECK.dir

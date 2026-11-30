@@ -1,0 +1,10 @@
+^D:\POITIERS\COO\C++ TRAINING\TP8\BUILD\CMAKEFILES\0F5C2963364A103039ED8CD7A467FFE8\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SD:/Poitiers/COO/C++ training/TP8" "-BD:/Poitiers/COO/C++ training/TP8/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "D:/Poitiers/COO/C++ training/TP8/build/TP8_Boggle.slnx"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
