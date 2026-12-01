@@ -1,7 +1,29 @@
-# *.exe
-# *.o
-# *.obj
-# build/
-# */build/
-# .vs/
-# .vscode/
+# Executables
+*.exe
+*.out
+
+# Fichiers objets
+*.o
+*.obj
+
+# Dossiers de build CMake
+build/
+Release/
+Debug/
+x64/
+
+# Dossiers Visual Studio
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.slnx
+
+# Dossiers IDE (on garde pas settings.json non plus)
+.vscode/
+
+# CMake artifacts
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
