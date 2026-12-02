@@ -17,6 +17,7 @@ public:
     ~ltree();
     bool add(const std::string &word);
     bool contains(const std::string &word) const;
+    bool hasPrefix(const std::string &prefixe) const; // élagage
 };
 
 template <typename T, int N>
@@ -86,6 +87,30 @@ bool ltree<T, N>::contains(const std::string &word) const
             return false;
         }
         return m_fils[indice]->contains(word.substr(1));
+    }
+}
+
+template <typename T, int N>
+bool ltree<T, N>::hasPrefix(const std::string &prefixe) const
+{
+    if (prefixe.empty())
+    {
+        return true;
+    }
+    else
+    {
+        int indice = std::tolower(static_cast<unsigned char>(prefixe[0])) - 'a';
+        // int indice = word[0] - 'A';
+        if (indice < 0 || indice >= N)
+        {
+            // std::cerr << "indice hors de porté : " << word[0] << "\n";
+            return false;
+        }
+        if (m_fils[indice] == nullptr)
+        {
+            return false;
+        }
+        return m_fils[indice]->hasPrefix(prefixe.substr(1));
     }
 }
 
