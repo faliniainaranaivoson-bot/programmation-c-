@@ -104,7 +104,7 @@ mllist<T>::it &mllist<T>::it::operator++()
 template <typename T>
 T mllist<T>::it::operator*() const
 {
-    return m_position->car; // je suis perdu sur cette partie
+    return m_position->car;
 }
 
 template <typename T>

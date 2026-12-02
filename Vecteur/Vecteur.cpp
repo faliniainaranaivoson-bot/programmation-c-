@@ -93,3 +93,27 @@ Vecteur::~Vecteur()
 {
     std::cout << "detruit \n";
 }
+
+// int& operator[](int i) {
+//     if (i < 0 || i >= m_taille) {
+//         std::cerr << "Indice invalide\n";
+//         // Tu peux throw une exception, ou retourner un element par defaut
+//     }
+//     return m_data[i];
+// }
+
+// class Tableau {
+//     int* m_data;
+// public:
+//     int& operator[](int i) {
+//         return m_data[i];
+//     }
+//     int operator[](int i) const {
+//         return m_data[i];
+//     }
+// };
+
+// // Utilisation
+// Tableau t(10);
+// t[0] = 42;              // utilise version non-const
+// int x = t[0];           // utilise soit version
