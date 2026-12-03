@@ -41,3 +41,49 @@ build\mon_tp.exe             # Lancer (Windows)
 rm -rf build                 # Supprimer le dossier build
 cmake -S . -B build          # Reconfigurer
 cmake --build build          # Recompiler
+
+
+#include <iostream>
+#include <random>
+
+
+int main() {
+    std::random_device rd;              // seed source
+    std::mt19937 gen(rd());             // Mersenne Twister engine
+    std::uniform_int_distribution<> dist(1, 100);  // inclusive range
+
+    for (int i = 0; i < 5; ++i)
+        std::cout << dist(gen) << '\n';
+}
+
+bool egal(double a, double b, double eps = 1e-9) {
+    double diff = a - b;
+    if (diff < 0) diff = -diff;
+
+    double absA = a < 0 ? -a : a;
+    double absB = b < 0 ? -b : b;
+    double plusGrand = absA > absB ? absA : absB;
+
+    // tolérance absolue près de zéro, relative sinon
+    return diff <= eps * (plusGrand < 1.0 ? 1.0 : plusGrand);
+}
+
+
+bool egal(double a, double b, double eps = 1e-9) {
+    double diff = a - b;
+    return (diff < 0 ? -diff : diff) < eps;
+}
+
+bool egal(double a, double b, double eps = 1e-9) {
+    if (a == b) return true;            // égalité exacte, inf == inf
+    if (a != a || b != b) return false; // NaN
+
+    double diff = a - b;
+    if (diff < 0) diff = -diff;
+
+    double absA = a < 0 ? -a : a;
+    double absB = b < 0 ? -b : b;
+    double plusGrand = absA > absB ? absA : absB;
+
+    return diff <= eps * (plusGrand < 1.0 ? 1.0 : plusGrand);
+}
