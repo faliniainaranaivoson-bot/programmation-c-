@@ -87,3 +87,67 @@ bool egal(double a, double b, double eps = 1e-9) {
 
     return diff <= eps * (plusGrand < 1.0 ? 1.0 : plusGrand);
 }
+
+
+include :
+#include <fstream>   // ifstream (lire), ofstream (écrire)
+#include <string>
+#include <iostream>
+
+ecriture dans un fichier : 
+void ecrire(const std::string &chemin)
+{
+    std::ofstream fichier(chemin);              // crée ou ÉCRASE le fichier
+    if (!fichier.is_open())
+    {
+        std::cerr << "Impossible d'ouvrir " << chemin << "\n";
+        return;
+    }
+    fichier << "Bonjour\n";                     // comme std::cout
+    fichier << 42 << " " << 3.14 << "\n";
+    fichier.close();
+}
+
+
+ajouter à la fin d'un fichier :
+std::ofstream fichier(chemin, std::ios::app);   // app = append
+
+// lecture ligne par ligne
+void lireLignes(const std::string &chemin)
+{
+    std::ifstream fichier(chemin);
+    if (!fichier.is_open())
+    {
+        std::cerr << "Impossible d'ouvrir " << chemin << "\n";
+        return;
+    }
+    std::string ligne;
+    while (std::getline(fichier, ligne))        // s'arrête proprement à la fin
+    {
+        if (ligne.empty()) continue;            // ignore les lignes vides
+        std::cout << ligne << "\n";
+    }
+    fichier.close();
+}
+
+lecture mot par mot :
+std::ifstream fichier(chemin);
+std::string mot;
+while (fichier >> mot)
+{
+    std::cout << mot << "\n";
+}
+
+// Même chose pour des nombres :
+int x;
+while (fichier >> x) { /* ... */ }
+
+lecture d'une ligne structuré:
+std::ifstream fichier("personnes.txt");
+std::string nom;
+int age;
+while (fichier >> nom >> age)
+{
+    std::cout << nom << " a " << age << " ans\n";
+}
+
