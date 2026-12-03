@@ -8,3 +8,36 @@ g++ .\ArbreCodes.cpp .\main.cpp -o .\main.exe
 .\main.exe
 
 
+CMAKE ---------------------
+cmake_minimum_required(VERSION 3.15)
+project(mon_tp CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+include_directories(include)
+
+add_executable(mon_tp
+    src/main.cpp
+    src/maclasse.cpp
+    src/autre.cpp
+)
+-------------------------------
+
+
+----Commandes à lancer (terminal, depuis le dossier du projet)
+cmake -S . -B build          # Configurer (à faire 1 fois)
+cmake --build build          # Compiler (à refaire après chaque modif)
+./build/mon_tp               # Lancer l'exécutable (Linux/Mac)
+build\mon_tp.exe             # Lancer (Windows)
+
+
+-----Si tu modifies ton CMakeLists.txt (ajout d'un .cpp, etc.) :
+rm -rf build                 # Supprimer le dossier build
+cmake -S . -B build          # Reconfigurer
+cmake --build build          # Recompiler
